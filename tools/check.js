@@ -4,7 +4,7 @@ const READING = process.argv.includes('--reading'); // PLAYTEST-3: also check re
 const G = path.join(__dirname, '..', 'game');
 // load the art so we know every tile letter and which ones are solid
 const ctx = { window: {}, console, Math, performance: { now: () => 0 } };
-ctx.window.window = ctx.window; vm.createContext(ctx);
+ctx.window.window = ctx.window; Object.defineProperty(ctx, 'WW', { get: () => ctx.window.WW, set: () => { }, configurable: true }); vm.createContext(ctx); // WW and window.WW are the same, as in a browser
 vm.runInContext(fs.readFileSync(path.join(G, 'engine', 'art.js'), 'utf8').replace(/window\./g, 'window.'), ctx);
 ctx.WW = ctx.window.WW; vm.runInContext('var WW = window.WW;' + fs.readFileSync(path.join(G, 'engine', 'art2.js'), 'utf8'), ctx);
 vm.runInContext('var WW = window.WW;' + fs.readFileSync(path.join(G, 'engine', 'art3.js'), 'utf8'), ctx); // stumps, bushes, broken bridges
