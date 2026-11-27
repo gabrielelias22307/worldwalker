@@ -28,7 +28,7 @@
   .rf{max-width:760px;margin:0 auto;padding:18px 14px 40px;color:#efe8ff;font:16px/1.45 system-ui,sans-serif}
   .rf h1{font-family:var(--pix,monospace);color:#f2c14e;font-size:26px;margin:4px 0 2px;letter-spacing:1px}
   .rf .sub{color:#c9bfe6;margin:0 0 14px}
-  .rf .card{background:#1e1636;border:3px solid #4a3a72;border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0d0819}
+  .rf .card{color:#efe8ff;background:#1e1636;border:3px solid #4a3a72;border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0d0819}
   .rf .scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
   .rf button{font:inherit;cursor:pointer}
   .rf .sc{background:#2a2048;color:#efe8ff;border:3px solid #5b4a8a;border-radius:8px;padding:10px;text-align:left;min-height:48px}
@@ -49,7 +49,7 @@
   .rf .ans button{display:flex;gap:12px;align-items:center;text-align:left;background:#fffbe8;color:#22202e;border:3px solid #000;border-radius:8px;padding:12px 14px;min-height:56px;font-size:17px;box-shadow:0 4px 0 #000}
   .rf .ans button .k{flex:none;width:30px;height:30px;border-radius:6px;background:#4a3a72;color:#fff;display:grid;place-items:center;font-weight:800}
   .rf .ans button.right{background:#c9f7d6;border-color:#1f8a4c}.rf .ans button.wrong{background:#ffd3cf;border-color:#b0392b}
-  .rf .fb{min-height:24px;margin-top:10px;font-weight:700}.rf .fb.good{color:#7dffa8}.rf .fb.bad{color:#ffb3a8}
+  .rf .fb{min-height:24px;margin-top:10px;font-weight:700;color:#efe8ff;background:none;border:0;padding:0}.rf .fb.good{color:#7dffa8}.rf .fb.bad{color:#ffb3a8}
   .rf.shake .card{animation:rfshake .3s}@keyframes rfshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   .rf .pop{animation:rfpop .35s}@keyframes rfpop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
   .rf .score{font-family:var(--pix,monospace);color:#f2c14e;font-size:44px;margin:4px 0}
