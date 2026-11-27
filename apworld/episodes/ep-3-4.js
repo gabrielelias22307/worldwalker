@@ -169,11 +169,11 @@ window.EPISODE = {
     {
       doc: true, x: 28, y: 5, icon: '📜',
       name: { en: 'The Qianlong Emperor to Lord Macartney' }, role: { en: 'Primary source' },
-      src: { en: 'The Qianlong Emperor, explanation to the British trade envoy Lord Macartney, 1791; quoted in "China Under Ming and Qing Rule," World History Project' },
+      src: { en: 'The Qianlong Emperor, explanation to the British trade envoy Lord Macartney, 1793; quoted in "China Under Ming and Qing Rule," World History Project' },
       lines: [
         { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders."' },
         { en: '"There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' },
-        { en: 'Context: the Qianlong Emperor, Kangxi\'s grandson, gave this answer in 1791 to a British envoy who wanted more trade. Since 1433, when the Ming ended Zheng He\'s great fleets, China had turned its resources inland. Foreign merchants were welcome to come to China. In the 1750s Qianlong\'s campaigns made China larger than ever. It was peaceful and prosperous.' }
+        { en: 'Context: the Qianlong Emperor, Kangxi\'s grandson, gave this answer in 1793 to a British envoy who wanted more trade. Since 1433, when the Ming ended Zheng He\'s great fleets, China had turned its resources inland. Foreign merchants were welcome to come to China. In the 1750s Qianlong\'s campaigns made China larger than ever. It was peaceful and prosperous.' }
       ],
       ask: {
         stat: 'mov',
@@ -314,7 +314,7 @@ window.EPISODE = {
     win: { en: 'The Void closes over Beijing. The page on land-based empires floats down into your hands.' },
     questions: [
       {
-        stim: { text: { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders. There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' }, src: { en: 'The Qianlong Emperor to the British envoy Lord Macartney, 1791; quoted in "China Under Ming and Qing Rule," World History Project' } },
+        stim: { text: { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders. There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' }, src: { en: 'The Qianlong Emperor to the British envoy Lord Macartney, 1793; quoted in "China Under Ming and Qing Rule," World History Project' } },
         q: { en: 'The emperor\'s point of view in the excerpt most directly reflects...' },
         choices: [{ en: 'confidence that a vast inland empire was self-sufficient' }, { en: 'fear that European merchants now dominated China\'s trade' }, { en: 'the Ming plan to send Zheng He\'s fleets across the ocean' }, { en: 'a Confucian ban on all trade with Asian neighbors' }],
         answer: 0,

@@ -5,7 +5,7 @@
    1450 to 1750" (Trevor Getz); and from Lesson 3.1 "Empires Expand": "South Asia 1450–1750" (Hannah Archambault),
    "Gunpowder Empires" (Trevor Getz), "China Under Ming and Qing Rule" (Trevor Getz, source of the Qianlong quote).
    World History Project content is CC BY-NC 4.0. Facts here come from those readings. English only, AP level.
-   Reading stands: the Qianlong Emperor to Lord Macartney, 1791 (primary source, by the east wall, 25,7);
+   Reading stands: the Qianlong Emperor to Lord Macartney, 1793 (primary source, by the east wall, 25,7);
    "Funding and Legitimizing Empires" (reading adapted from "Legitimizing and Consolidating Power", by the
    revenue office, 4,13).
    Map: the lake (x 1-5) in the north-west; the emperor's palace (D, door 11,3) and the great mosque (D, door 22,3)
@@ -167,11 +167,11 @@ window.EPISODE = {
     {
       doc: true, x: 25, y: 7, icon: '📜',
       name: { en: 'The Qianlong Emperor to Lord Macartney' }, role: { en: 'Primary source' },
-      src: { en: 'The Qianlong Emperor of Qing China, to the British trade envoy Lord Macartney, 1791; quoted in "China Under Ming and Qing Rule," World History Project' },
+      src: { en: 'The Qianlong Emperor of Qing China, to the British trade envoy Lord Macartney, 1793; quoted in "China Under Ming and Qing Rule," World History Project' },
       lines: [
         { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders."' },
         { en: '"There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' },
-        { en: 'Who and when: a chronicle page from China, two centuries after Akbar. The Qianlong Emperor (r. 1735–1796) of the Qing dynasty said this in 1791 to Lord Macartney, a British trade envoy.' },
+        { en: 'Who and when: a chronicle page from China, two centuries after Akbar. The Qianlong Emperor (r. 1735–1796) of the Qing dynasty said this in 1793, after the visit of Lord Macartney, a British trade envoy.' },
         { en: 'Why: after 1433 the Ming ended Zheng He\'s ocean voyages and turned inland. China produced everything it needed, so foreign merchants could come to China. The Qing, Manchus from the north, kept this land-based mindset. By 1750 their empire was peaceful, prosperous and larger than ever.' }
       ],
       ask: {
@@ -318,7 +318,7 @@ window.EPISODE = {
     win: { en: 'The Void closes over the palace. The page on Mughal rule floats down into your hands.' },
     questions: [
       {
-        stim: { text: { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders. There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' }, src: { en: 'The Qianlong Emperor, to the British envoy Lord Macartney, 1791; quoted in "China Under Ming and Qing Rule," World History Project' } },
+        stim: { text: { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders. There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' }, src: { en: 'The Qianlong Emperor, to the British envoy Lord Macartney, 1793; quoted in "China Under Ming and Qing Rule," World History Project' } },
         q: { en: 'The excerpt most directly reflects which feature of Chinese rule in this era?' },
         choices: [{ en: 'A land-based mindset that China needed no imports' }, { en: 'A plan to rebuild Zheng He\'s ocean trade fleets' }, { en: 'Dependence on goods from British merchants' }, { en: 'An alliance with merchant families like the Stroganovs' }],
         answer: 0,

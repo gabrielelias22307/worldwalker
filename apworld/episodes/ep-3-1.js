@@ -182,7 +182,7 @@ window.EPISODE = {
     {
       doc: true, x: 23, y: 10, icon: '📜',
       name: { en: 'A Qing Emperor on Trade' }, role: { en: 'Primary source' },
-      src: { en: 'The Qianlong Emperor of Qing China, to the British trade envoy Lord Macartney, 1791; quoted in "China Under Ming and Qing Rule," World History Project' },
+      src: { en: 'The Qianlong Emperor of Qing China, to the British trade envoy Lord Macartney, 1793; quoted in "China Under Ming and Qing Rule," World History Project' },
       lines: [
         { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders."' },
         { en: '"There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' },
@@ -293,7 +293,7 @@ window.EPISODE = {
     win: { en: 'The Void closes over Istanbul. The page on expanding empires floats into your hands.' },
     questions: [
       {
-        stim: { text: { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders. There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' }, src: { en: 'The Qianlong Emperor of Qing China to Lord Macartney, 1791; quoted in "China Under Ming and Qing Rule," World History Project' } },
+        stim: { text: { en: '"Our Celestial Empire possesses all things in prolific abundance and lacks no product within its borders. There is therefore no need to import the manufactures of outside barbarians in exchange for our own produce."' }, src: { en: 'The Qianlong Emperor of Qing China to Lord Macartney, 1793; quoted in "China Under Ming and Qing Rule," World History Project' } },
         q: { en: 'Compared with the Qing view of trade in the excerpt, the Ottoman Empire of the 1500s...' },
         choices: [{ en: 'controlled trade routes from Europe to the Indian Ocean' }, { en: 'closed its ports to keep out all foreign merchant ships' }, { en: 'had to buy its spices from Portuguese traders' }, { en: 'banned Persian poetry from the sultan\'s palace' }],
         answer: 0,
