@@ -577,6 +577,7 @@
         if (WW.hasMap()) {
           nav.appendChild(btn('🗺️ ' + T('map'), 'ghost', () => WW.goMap()));
           if (nx) nav.appendChild(btn(T('nextEp') + ' ' + nx.id + ' ▶', 'teal', () => WW.goEp(nx.id)));
+          if (WW.rapidHas && WW.rapidHas(ep.id) && WW.CONFIG.MODE === 'one') nav.appendChild(btn('⚡ Rapid Fire ' + ep.id, 'gold', () => WW.goRapid(ep.id))); // HistoryWalker: practice this topic
         } else if (nx) nav.insertAdjacentHTML('beforeend', `<p class="small"><b>${esc(T('nextEp'))} ${nx.id}:</b> ${esc(T('nextCanvas'))}</p>`);
         if (WW.COURSE && WW.COURSE.portfolio) { // Coinwalker: this episode's year and paycheck wait at Bradlee
           if (WW.CONFIG.MODE === 'pages') nav.appendChild(btn('🏬 ' + T('pfGo'), 'teal', () => { location.href = 'portfolio.html'; }));

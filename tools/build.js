@@ -9,13 +9,13 @@ const course = HIST ? fs.readFileSync(path.join(G, 'course.js'), 'utf8') : '';
 const IMG = HIST && fs.existsSync(path.join(G, 'images.js')), images = IMG ? fs.readFileSync(path.join(G, 'images.js'), 'utf8') : '';
 const VIL = HIST && fs.existsSync(path.join(G, 'village.js')), village = VIL ? fs.readFileSync(path.join(G, 'village.js'), 'utf8') : ''; // the Village of Ages (its tech list is part of the Passport Code) // public-domain pictures (HistoryWalker)
 if (HIST) require('./course-pages.js')(GAME); // the course's map page and teacher page, made from Worldwalker's
-const ENGINE = ['art.js', 'art2.js', 'art3.js', 'hd.js', 'hw.js', 'save.js', 'ui.js', 'challenges.js', 'music.js', 'fx.js', 'quest.js', 'foes.js', 'christopher.js', 'chrisface.js', 'way.js', 'scene.js', 'rooms.js', 'tools.js', 'world.js', 'camp.js', 'farm.js', 'hub.js', 'village.js', 'game.js'];
+const ENGINE = ['art.js', 'art2.js', 'art3.js', 'hd.js', 'hw.js', 'save.js', 'ui.js', 'challenges.js', 'music.js', 'fx.js', 'quest.js', 'foes.js', 'christopher.js', 'chrisface.js', 'way.js', 'scene.js', 'rooms.js', 'tools.js', 'world.js', 'camp.js', 'farm.js', 'hub.js', 'rapid.js', 'village.js', 'game.js'];
 // hd.js (the HD look) and hub.js (the one-file world map) only matter to a course with `hd: true` (HistoryWalker): the
 // other games leave them out and stay under the Canvas limit
 const CO_ = require('./course-info.js')(GAME).course || {};
 // hd.js (the HD look) ships with `hd: true` (HistoryWalker) and `look: 'hd'` (a Canvas game with the HD look); hw.js
 // (HistoryWalker's extras), hub.js (the one-file world map) and village.js only with `hd: true`
-if (!CO_.hd) ENGINE.splice(0, ENGINE.length, ...ENGINE.filter(f => !['hw.js', 'hub.js', 'village.js'].includes(f) && (f !== 'hd.js' || CO_.look === 'hd' || require('./course-info.js')(GAME).config.LOOK === 'hd')));
+if (!CO_.hd) ENGINE.splice(0, ENGINE.length, ...ENGINE.filter(f => !['hw.js', 'hub.js', 'rapid.js', 'village.js'].includes(f) && (f !== 'hd.js' || CO_.look === 'hd' || require('./course-info.js')(GAME).config.LOOK === 'hd')));
 // farm.js (planting, building in place, seasons) only when some episode uses them; otherwise a tiny stand-in
 if (!CO_.hd && !fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).some(f => /\bplant\s*:|kind\s*:\s*'place'|\bseasons\s*:/.test(fs.readFileSync(path.join(G, 'episodes', f), 'utf8'))))
   ENGINE.splice(ENGINE.indexOf('farm.js'), 1, 'farm-none.js');

@@ -35,6 +35,7 @@ ${css}
 ${inline(read(path.join(G, 'course.js')))}
 ${fs.existsSync(path.join(G, 'images.js')) ? inline(read(path.join(G, 'images.js'))) : ''}
 ${fs.existsSync(path.join(G, 'village.js')) ? inline(read(path.join(G, 'village.js'))) : ''}
+${fs.existsSync(path.join(G, 'rapid')) ? fs.readdirSync(path.join(G, 'rapid')).filter(f => f.endsWith('.js')).sort().map(f => inline(read(path.join(G, 'rapid', f)))).join('\n') : ''}
 ${inline(read(path.join(G, 'config.js')))}
 window.WW_CONFIG.MODE = 'one';
 </script>
@@ -47,9 +48,10 @@ ${parts.map(inline).join('\n')}
 window.WW_CATALOG = ${JSON.stringify(catalog)};
 </script>
 <script>
-(function () { // #ep=1.2 opens that episode; #village the Village of Ages; anything else shows the world map
-  var m = /ep=([0-9.]+)/.exec(location.hash);
+(function () { // #ep=1.2 opens that episode; #village the Village of Ages; #rapid (or #rapid=1.2, #rapid=u1) Rapid Fire; anything else the world map
+  var m = /ep=([0-9.]+)/.exec(location.hash), r = /rapid(?:=([0-9a-z.]+))?/.exec(location.hash);
   if (m && WW_EPS[m[1]]) { WW_EPS[m[1]](); WW.start(window.EPISODE); }
+  else if (r && WW.rapid && WW.rapidOn()) WW.rapid(r[1]);
   else if (/village/.test(location.hash) && WW.village) WW.village();
   else WW.hub();
 })();

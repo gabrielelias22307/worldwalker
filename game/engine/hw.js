@@ -288,6 +288,7 @@
 #hw-tip { position: absolute; transform: translate(-50%, calc(-100% - 16px)); background: #fffbe8; color: #22202e; border: 2px solid #22202e; border-radius: 6px; padding: 6px 9px; font-size: 13px; pointer-events: none; white-space: nowrap; z-index: 4; }
 .hw-next { margin: 14px 0; text-align: center; }
 .hw-go { font-size: 17px; font-weight: 700; padding: 11px 18px; border: 3px solid #000; border-radius: 6px; background: #f2c14e; color: #22202e; cursor: pointer; box-shadow: 0 4px 0 #000; }
+.hw-go.rf { background: #8a6ad8; color: #fff; }
 .hw-units { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .hw-unit { background: #22203c; border: 3px solid #000; border-top: 6px solid var(--uc); border-radius: 8px; padding: 10px; }
 .hw-unit h2 { font-size: 15px; margin: 0 0 8px; color: var(--uc); }
