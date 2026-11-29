@@ -77,7 +77,7 @@
         </div>
         <details style="margin-top:12px"><summary>One topic</summary><div class="scopes" style="margin-top:8px">${Object.keys(b).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).map(id => `<button class="sc" data-s="${id}"><b>${id}</b><small>${esc(title(id))} · best ${best(id)}</small></button>`).join('')}</div></details></div>
         <div class="row"><button class="ghost" id="rf-map">🗺️ World map</button></div>
-        <p class="credit">Practice questions written for HistoryWalker on the AP World History: Modern topics (Units 1–4).</p></div>`;
+        <p class="credit">Practice questions written for HistoryWalker on the AP World History: Modern topics.</p></div>`;
       root.querySelectorAll('[data-s]').forEach(x => (x.onclick = () => ready(x.dataset.s)));
       root.querySelector('#rf-map').onclick = toMap;
       keyFn = null;

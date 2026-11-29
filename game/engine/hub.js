@@ -22,7 +22,7 @@
   const LAKES = [[[47, 45], [51, 47], [54, 42], [54, 37], [50, 37], [49, 40]], [[28, 41], [28, 45], [33, 46], [38, 47], [41, 42], [36, 41]]];
   const VIEW = { w: -125, e: 160, n: 66, s: -42 }, PW = 570, PH = 230; // the picture is drawn small, then shown 2x, pixel-sharp
   const px = lon => (lon - VIEW.w) / (VIEW.e - VIEW.w) * PW, py = lat => (VIEW.n - lat) / (VIEW.n - VIEW.s) * PH;
-  const UNITC = ['', '#e8b04a', '#4ab0c8', '#d8604a', '#8a6ad8'];
+  const UNITC = ['', '#e8b04a', '#4ab0c8', '#d8604a', '#8a6ad8', '#4ac88a'];
 
   function paint(cv) {
     const c = cv.getContext('2d'); cv.width = PW; cv.height = PH;
