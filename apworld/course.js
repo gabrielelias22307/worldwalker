@@ -6,7 +6,7 @@ window.WW_COURSE = {
   credit: 'Lessons adapted from the World History Project (OER Project) AP World History course on Khan Academy, CC BY-NC 4.0. Game by Gabriel Elias, Alexandria City High School.',
   episodes: [['1.1', 1], ['1.2', 1], ['1.3', 1], ['1.4', 1], ['1.5', 1], ['1.6', 1], ['1.7', 1], ['2.1', 2], ['2.2', 2], ['2.3', 2], ['2.4', 2], ['2.5', 2], ['2.6', 2], ['2.7', 2],
     ['3.1', 3], ['3.2', 3], ['3.3', 3], ['3.4', 3], ['4.1', 4], ['4.2', 4], ['4.3', 4], ['4.4', 4], ['4.5', 4], ['4.6', 4], ['4.7', 4], ['4.8', 4],
-    ['5.1', 5], ['5.3', 5]],
+    ['5.1', 5], ['5.2', 5], ['5.3', 5], ['5.4', 5], ['5.5', 5], ['5.6', 5], ['5.7', 5], ['5.8', 5], ['5.9', 5], ['5.10', 5]],
   realms: [
     { en: 'Unit 1 · The Global Tapestry' },
     { en: 'Unit 2 · Networks of Exchange' },

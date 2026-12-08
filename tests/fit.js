@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); require('./autostep');
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'shots', 'fit'); fs.mkdirSync(OUT, { recursive: true });
 const GDIR = process.env.GAME || 'game', NAME = require('../tools/course-info.js')(GDIR).name; // GAME=history or GAME=gov: that game's Canvas files
-const all = fs.readdirSync(path.join(ROOT, GDIR, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort().map(f => f.slice(3, 6).replace('-', '.'));
+const all = fs.readdirSync(path.join(ROOT, GDIR, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => f.slice(3, -3).replace('-', '.'));
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const SIZES = [{ name: 'chromebook', w: 1366, h: 768 }, { name: 'canvas', w: 654, h: 820 }, { name: 'phone', w: 390, h: 844, touch: true }];
 let failed = 0;

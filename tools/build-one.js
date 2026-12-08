@@ -9,7 +9,7 @@ const info = require('./course-info.js')(GAME);
 const read = p => fs.readFileSync(p, 'utf8');
 const ENGINE = JSON.parse(read(path.join(__dirname, 'build.js')).match(/const ENGINE = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
 const inline = js => js.replace(/<\/script/gi, '<\\/script');
-const eps = fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const eps = fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 const catalog = [], parts = [];
 for (const f of eps) {
   const src = read(path.join(G, 'episodes', f));

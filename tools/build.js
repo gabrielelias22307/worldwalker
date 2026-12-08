@@ -17,7 +17,7 @@ const CO_ = require('./course-info.js')(GAME).course || {};
 // (HistoryWalker's extras), hub.js (the one-file world map) and village.js only with `hd: true`
 if (!CO_.hd) ENGINE.splice(0, ENGINE.length, ...ENGINE.filter(f => !['hw.js', 'hub.js', 'rapid.js', 'village.js'].includes(f) && (f !== 'hd.js' || CO_.look === 'hd' || require('./course-info.js')(GAME).config.LOOK === 'hd')));
 // farm.js (planting, building in place, seasons) only when some episode uses them; otherwise a tiny stand-in
-if (!CO_.hd && !fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).some(f => /\bplant\s*:|kind\s*:\s*'place'|\bseasons\s*:/.test(fs.readFileSync(path.join(G, 'episodes', f), 'utf8'))))
+if (!CO_.hd && !fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).some(f => /\bplant\s*:|kind\s*:\s*'place'|\bseasons\s*:/.test(fs.readFileSync(path.join(G, 'episodes', f), 'utf8'))))
   ENGINE.splice(ENGINE.indexOf('farm.js'), 1, 'farm-none.js');
 const LIMIT = (require('./course-info.js')(GAME).course || {}).hd ? Infinity : 430000; // HistoryWalker ships as one file with no size limit // Canvas stops running JavaScript in files over ~450 KB
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
@@ -29,7 +29,7 @@ const shorten = async js => (await terser.minify(js, { compress: false, mangle: 
 // the engine (and the course file) for a Canvas file: also folds and drops what it can (the size limit); episodes stay as before
 const squeeze = async js => (await terser.minify(js, { compress: { passes: 2, keep_fnames: false, keep_infinity: true }, mangle: true, format: { ascii_only: false, comments: false } })).code + '\n';
 const inline = js => js.replace(/<\/script/gi, '<\\/script');
-const eps = fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort();
+const eps = fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 const only = process.argv.slice(3).map(id => 'ep-' + id.replace('.', '-') + '.js'); // node tools/build.js history 3.1 3.2: build only these (the catalog still lists all)
 const built = only.length ? eps.filter(f => only.includes(f)) : eps;
 fs.mkdirSync(DIST, { recursive: true });
@@ -46,7 +46,7 @@ const ownGuide = js => js.replace(/WW\.COURSE && WW\.COURSE\.guide === '(\w+)'/g
 // places' roofs, walls, windows and doors (HistoryWalker's) become false here and the squeeze drops their drawing code.
 const REGION = ['china', 'chinaGreen', 'japan', 'islam', 'ottoman', 'india', 'sahel', 'swahili', 'andes', 'mesoamerica', 'steppe', 'lead', 'dome', 'felt', 'flat', 'mudflat',
   'wood', 'white', 'sandstone', 'mud', 'coral', 'inca', 'stucco', 'lattice', 'arch', 'jali', 'hole', 'trap', 'red', 'carved', 'brick', 'sand', 'mudwall', 'redwall', 'tilework'];
-const usesStyle = !CO_.hd && fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).some(f => /^\s{2}style\s*:/m.test(fs.readFileSync(path.join(G, 'episodes', f), 'utf8')));
+const usesStyle = !CO_.hd && fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).some(f => /^\s{2}style\s*:/m.test(fs.readFileSync(path.join(G, 'episodes', f), 'utf8')));
 const europeOnly = (f, js) => f !== 'hd.js' || CO_.hd || usesStyle ? js : js
   .replace(/\bkind === '(\w+)'/g, (m, k) => REGION.includes(k) ? 'false' : m)
   .replace(/^ {4}(\w+): \{ roof:[^\n]*\n/gm, (m, k) => k === 'europe' ? m : '');
@@ -57,7 +57,7 @@ const report = [];
 const epJs = {};
 for (const f of built) epJs[f] = await shorten(read(path.join(G, 'episodes', f)));
 for (const f of built) {
-  const id = f.slice(3, 6).replace('-', '.');
+  const id = f.slice(3, -3).replace('-', '.');
   // GitHub Pages version: shares the engine files
   const pages = tpl.replace('{{ID}}', id)
     .replace('{{STYLE}}', () => `<link rel="stylesheet" href="${HIST ? '../game/' : ''}engine/style.css">`)

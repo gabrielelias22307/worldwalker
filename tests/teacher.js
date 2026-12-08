@@ -5,7 +5,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'shots', 'teacher'); fs.mkdirSync(OUT, { recursive: true });
 const GDIR = process.env.GAME || 'game', INFO = require('../tools/course-info.js')(GDIR); // GAME=history: Timewalker's teacher page
 const url = f => 'file://' + path.join(ROOT, GDIR, f);
-const ids = fs.readdirSync(path.join(ROOT, GDIR, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort().map(f => f.slice(3, 6).replace('-', '.'));
+const ids = fs.readdirSync(path.join(ROOT, GDIR, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => f.slice(3, -3).replace('-', '.'));
 
 (async () => {
   const browser = await chromium.launch();

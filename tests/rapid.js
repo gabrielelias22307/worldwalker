@@ -13,7 +13,7 @@ const box = { window: {} }; vm.createContext(box);
 const dir = path.join(ROOT, 'apworld', 'rapid');
 fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort().forEach(f => vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), box));
 const B = box.window.WW_RAPID || {};
-const topics = fs.readdirSync(path.join(ROOT, 'apworld', 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).map(f => f.slice(3, 6).replace('-', '.'));
+const topics = fs.readdirSync(path.join(ROOT, 'apworld', 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).map(f => f.slice(3, -3).replace('-', '.'));
 console.log('Question bank');
 const MIN = +(process.env.RAPID_MIN || 8);
 const thin = topics.filter(t => !(B[t] && B[t].length >= MIN));

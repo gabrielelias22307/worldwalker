@@ -6,7 +6,7 @@ const OUT = path.join(ROOT, 'shots', 'playtest'); fs.mkdirSync(OUT, { recursive:
 const strip = s => String(s || '').replace(/\[\[[^|\]]*\|([^\]]*)\]\]/g, '$1').replace(/<[^>]+>/g, ' ');
 const words = s => strip(s).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
 const en = o => (o && typeof o === 'object' && 'en' in o) ? o.en : (typeof o === 'string' ? o : '');
-const files = fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort();
+const files = fs.readdirSync(path.join(G, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 const rows = [];
 for (const f of files) {
   const box = { window: {} }; vm.createContext(box); vm.runInContext(fs.readFileSync(path.join(G, 'episodes', f), 'utf8'), box);

@@ -6,7 +6,7 @@
 const { chromium } = require('playwright'); require('./autostep');
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'shots', 'playtest'); fs.mkdirSync(OUT, { recursive: true });
-const all = fs.readdirSync(path.join(ROOT, 'game', 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort().map(f => f.slice(3, 6).replace('-', '.'));
+const all = fs.readdirSync(path.join(ROOT, 'game', 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => f.slice(3, -3).replace('-', '.'));
 const args = process.argv.slice(2), IDLE = args.includes('--idle');
 const ids = args.filter(a => !a.startsWith('-')).length ? args.filter(a => !a.startsWith('-')) : all;
 const WHO = [

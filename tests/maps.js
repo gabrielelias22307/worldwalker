@@ -1,7 +1,7 @@
 // node tests/maps.js  -> shots/maps/<id>.png : each episode's whole map with people (P), stone (S), boss (B), scraps (*), start (@)
 const { chromium } = require('playwright'); require('./autostep'); const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'); const OUT = path.join(ROOT, 'shots', 'maps'); fs.mkdirSync(OUT, { recursive: true });
-const eps = fs.readdirSync(path.join(ROOT, 'game', 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort();
+const eps = fs.readdirSync(path.join(ROOT, 'game', 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   for (const f of eps) {
@@ -20,7 +20,7 @@ x.strokeStyle='rgba(255,255,255,.35)';for(let i=16;i<m[0].length;i+=16){x.beginP
 </script></body></html>`;
     fs.writeFileSync('/tmp/mapview.html', html);
     await p.goto('file:///tmp/mapview.html'); await p.waitForTimeout(150);
-    await (await p.$('#c')).screenshot({ path: path.join(OUT, f.slice(3, 6) + '.png') });
+    await (await p.$('#c')).screenshot({ path: path.join(OUT, f.slice(3, -3) + '.png') });
   }
   await b.close(); console.log('maps drawn', eps.length);
 })();

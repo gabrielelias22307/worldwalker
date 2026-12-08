@@ -18,7 +18,7 @@ function checkEpisode(file) {
   try { vm.runInContext(src, box); } catch (e) { return { errs: ['file does not run: ' + e.message], warns }; }
   const ep = box.window.EPISODE;
   if (!ep) return { errs: ['window.EPISODE is missing'], warns };
-  const want = path.basename(file).slice(3, 6).replace('-', '.');
+  const want = path.basename(file).slice(3, -3).replace('-', '.');
   // the game this episode belongs to (its folder): its languages and how long a box may be (HistoryWalker: English, AP level)
   const CO = require('./course-info.js')(path.basename(path.dirname(path.dirname(path.resolve(file))))).course || {};
   const LANGS = CO.langs || ['en', 'es', 'fa'], WORDK = CO.readingScale || 1;
@@ -471,7 +471,7 @@ let args = process.argv.slice(2).filter(a => a !== '--reading');
 let ED = path.join(G, 'episodes');
 if (args.length && fs.existsSync(path.join(__dirname, '..', args[0], 'episodes'))) { ED = path.join(__dirname, '..', args[0], 'episodes'); args = args.slice(1); }
 const files = args.length ? args.map(f => path.resolve(f.includes('/') ? f : path.join(ED, f)))
-    : fs.readdirSync(ED).filter(f => /^ep-\d-\d\.js$/.test(f)).sort().map(f => path.join(ED, f));
+    : fs.readdirSync(ED).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => path.join(ED, f));
 let bad = 0;
 for (const f of files) {
   const { errs, warns } = checkEpisode(f);

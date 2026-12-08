@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'); require('./autostep');
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..'), GDIR = process.env.GAME || 'game', OUT = path.join(ROOT, 'shots', 'calm'); fs.mkdirSync(OUT, { recursive: true });
-const all = fs.readdirSync(path.join(ROOT, GDIR, 'episodes')).filter(f => /^ep-\d-\d\.js$/.test(f)).sort().map(f => f.slice(3, 6).replace('-', '.'));
+const all = fs.readdirSync(path.join(ROOT, GDIR, 'episodes')).filter(f => /^ep-\d+-\d+\.js$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(f => f.slice(3, -3).replace('-', '.'));
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : all;
 let failed = 0;
 (async () => {
