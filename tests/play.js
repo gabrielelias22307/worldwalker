@@ -19,16 +19,35 @@ const CANVAS = process.argv.includes('--canvas');
     const errs = [];
     page.on('pageerror', e => errs.push('pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text()); });
-    const file = 'file://' + (CANVAS ? path.join(ROOT, 'dist', GDIR === 'game' ? 'canvas' : 'canvas-' + GDIR, `${NAME} ${id}.html`) : path.join(ROOT, GDIR, 'ep-' + id.replace('.', '-') + '.html'));
+    const page1 = path.join(ROOT, GDIR, 'ep-' + id.replace('.', '-') + '.html'), one = path.join(ROOT, 'dist', NAME + '.html');
+    // a one-file game (HistoryWalker) is played as students get it: dist/<Name>.html#ep=X.Y (its per-episode pages are not built)
+    const file = 'file://' + (CANVAS ? path.join(ROOT, 'dist', GDIR === 'game' ? 'canvas' : 'canvas-' + GDIR, `${NAME} ${id}.html`) : !fs.existsSync(page1) && fs.existsSync(one) ? one + '#ep=' + id : page1);
+    if (!CANVAS && !fs.existsSync(page1) && !fs.existsSync(one)) { console.log(`Episode ${id}: PROBLEM ✗ · no page to play (${path.relative(ROOT, page1)})`); failed++; continue; }
     const steps = [];
     const step = async (name, fn) => { try { await fn(); steps.push('✓ ' + name); } catch (e) { steps.push('✗ ' + name + ': ' + e.message.split('\n')[0]); throw e; } };
     const shot = async name => { if (SHOTS) await page.screenshot({ path: path.join(OUT, `${id}-${name}.png`) }); };
     const clickGold = async (text) => { // the main gold button in the open overlay
       const b = page.locator('#ww-ov .pbtn.gold').last(); await b.click();
     };
+    // count the question panels this episode opens (FUN-PASS-2: this number should go down), and the most in a row with
+    // no walking between them. Installed on every page load (HistoryWalker reloads once), tallied here in the test.
+    let qpSeen = 0, qmSeen = 0, qRow = 0, qAt = null; const qLog = [];
+    await page.exposeFunction('__qpPanel', (at, title) => { qpSeen++; qRow = at === qAt ? qRow + 1 : 1; qAt = at; qmSeen = Math.max(qmSeen, qRow); qLog.push(at + ' ' + title); });
+    await page.addInitScript(() => {
+      const tick = setInterval(() => {
+        if (!document.body || !window.WW || !WW.ui) return; clearInterval(tick);
+        new MutationObserver(() => { // the whole page: some games rebuild #ww-ov after loading
+          const ov = document.getElementById('ww-ov'), t = ov && WW.ui.top && WW.ui.top(); if (!ov || !WW.dbg) return;
+          if (t && !t.__q && t.opts.cls !== 'cutov' && ov.querySelector('.choices button, .pool .card, .opts .opt, .switches .reason')) { // the quick guesses in the cut scenes are not question panels
+            t.__q = true; const p = WW.dbg.player;
+            window.__qpPanel(p.x + ',' + p.y, ((ov.querySelector('h2, h3, .q') || {}).textContent || '').slice(0, 50));
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      }, 50);
+    });
     try {
       await page.goto(file);
-      await page.evaluate(() => localStorage.clear());
+      await page.evaluate(() => { localStorage.clear(); });
       await page.goto(file);
       await page.waitForSelector('#ww-ov.startov, #ww-ov .startov, .startov', { timeout: 5000 }).catch(() => { });
       await step('start screen', async () => {
@@ -37,19 +56,6 @@ const CANVAS = process.argv.includes('--canvas');
         await page.locator('#ww-ov .pbtn.gold.big').click();
         await page.waitForSelector('.introov');
         await shot('1-intro');
-        // count the question panels this episode opens (FUN-PASS-2: this number should go down)
-        await page.evaluate(() => {
-          window.__qpanels = 0;
-          new MutationObserver(() => {
-            const t = WW.ui.top(); const ov = document.getElementById('ww-ov');
-            if (t && !t.__q && t.opts.cls !== 'cutov' && ov.querySelector('.choices button, .pool .card, .opts .opt, .switches .reason')) { // the quick guesses in the cut scenes are not question panels
-              t.__q = true; window.__qpanels++;
-              // in a row: question panels with no walking between them (the hero is on the same square)
-              const p = WW.dbg.player, at = p.x + ',' + p.y;
-              window.__qrow = window.__qat === at ? window.__qrow + 1 : 1; window.__qat = at; (window.__qlog = window.__qlog || []).push(at + ' ' + ((ov.querySelector('h2, h3, .q') || {}).textContent || '').slice(0, 50)); window.__qmost = Math.max(window.__qmost || 0, window.__qrow);
-            }
-          }).observe(document.getElementById('ww-ov'), { childList: true, subtree: true });
-        });
         // reward pop-ups: count how many show at once, and whether one ever shows over an open panel
         await page.evaluate(() => {
           window.__toast = { most: 0, overPanel: 0 };
@@ -677,11 +683,11 @@ const CANVAS = process.argv.includes('--canvas');
         if (tq.overPanel) throw new Error('a reward pop-up showed on top of an open panel');
       });
     } catch (e) { /* recorded in steps */ }
-    const ok = steps.every(s => s.startsWith('✓')) && !errs.length;
+    const ok = steps.length > 3 && steps.every(s => s.startsWith('✓')) && !errs.length; // no steps run means nothing was played
     if (!ok) failed++;
-    const qp = await page.evaluate(() => window.__qpanels).catch(() => '?'), qrow = await page.evaluate(() => window.__qmost || 0).catch(() => '?');
+    const qp = qpSeen, qrow = qmSeen;
     console.log(`Episode ${id}: ${ok ? 'PLAYED THROUGH ✓' : 'PROBLEM ✗'} · question panels: ${qp} · most in a row: ${qrow}${qrow > 2 ? ' (more than 2!)' : ''}`);
-    if (qrow > 2) console.log('   question panels: ' + (await page.evaluate(() => window.__qlog.join(' | '))));
+    if (qrow > 2) console.log('   question panels: ' + qLog.join(' | '));
     steps.filter(s => !ok || s.startsWith('✗')).forEach(s => console.log('   ' + s));
     errs.forEach(e => console.log('   ' + e));
     await page.close();
